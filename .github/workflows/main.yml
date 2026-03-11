@@ -1,11 +1,16 @@
 name: Ping Runner
 
 on:
+  pull_request:
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
   ping:
     runs-on: macos-latest
-    steps:
-      - run: echo "Runner is alive"
 
+    steps:
+      - name: Check OS
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          uname -a
