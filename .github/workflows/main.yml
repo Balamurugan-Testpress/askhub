@@ -2,15 +2,20 @@ name: Ping Runner
 
 on:
   pull_request:
-    branches: [ main ]
   workflow_dispatch:
+    inputs:
+      message:
+        description: "Message to test"
+        required: false
+        default: "manual-run"
 
 jobs:
   ping:
     runs-on: macos-latest
 
     steps:
-      - name: Check OS
+      - name: Resolve message
         run: |
+          MESSAGE="${{ github.event.inputs.message || 'pr-test' }}"
+          echo "Message: $MESSAGE"
           echo "Runner OS: $RUNNER_OS"
-          uname -a
