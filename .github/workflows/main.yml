@@ -5,7 +5,7 @@ on:
 
 jobs:
   ping:
-    runs-on: self-hosted
+    runs-on: macos-latest
     steps:
       - run: echo "Runner is alive"
 
